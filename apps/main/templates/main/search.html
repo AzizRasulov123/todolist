@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Список найденных задач -->
+<ul class="list-group">
+    {% for task in tasks %}
+    <li class="list-group-item d-flex align-items-center gap-2">
+        <!-- Чекбокс и текст задачи -->
+        <input class="form-check-input" type="checkbox" id="task{{ task.id }}">
+        <label class="form-check-label mb-0 {% if task.completed %}text-decoration-line-through text-muted{% endif %}" for="task{{ task.id }}">
+            {{ task.description }}
+        </label>
+
+        <!-- Кнопка редактирования -->
+        <a href="{% url 'main:edit-task' task.id %}" class="btn btn-sm btn-warning ms-2">Редактировать</a>
+
+        <!-- Кнопка удаления -->
+        <form method="post" action="{% url 'main:remove-task' task.id %}" style="margin:0;">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-danger ms-2">Удалить</button>
+        </form>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-center text-muted">Задачи не найдены</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
